@@ -15,6 +15,9 @@ class DependencyManagementPluginManager(override val project: Project) : PluginM
     applyDependencyManagementBom(project)
     project.extensions.extraProperties["commons-codec.version"] = "1.23.0" // Fix CVE-2026-124077
     project.extensions.extraProperties["opentelemetry.version"] = OPENTELEMETRY_VERSION
+
+    // TODO temporarily pinning netty for CVE-2026-147430 - remove once Spring Boot manages 4.2.22.Final or later
+    project.extensions.extraProperties["netty.version"] = "4.2.22.Final"
   }
 
   private fun applyDependencyManagementBom(project: Project) {
