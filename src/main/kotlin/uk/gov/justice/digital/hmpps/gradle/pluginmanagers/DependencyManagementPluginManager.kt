@@ -18,9 +18,6 @@ class DependencyManagementPluginManager(override val project: Project) : PluginM
     project.extensions.extraProperties["commons-codec.version"] = "1.23.0" // Fix CVE-2026-124077
     project.extensions.extraProperties["opentelemetry.version"] = OPENTELEMETRY_VERSION
 
-    // TODO temporarily pinning netty for CVE-2026-147430 - remove once Spring Boot manages 4.2.22.Final or later
-    project.extensions.extraProperties["netty.version"] = "4.2.22.Final"
-
     // TODO temporarily pinning jackson for CVE-2026-142546 - remove once Spring Boot manages 2.21.10 / 3.1.10 or later
     project.extensions.extraProperties["jackson-2-bom.version"] = JACKSON2_VERSION
     project.extensions.extraProperties["jackson-bom.version"] = JACKSON_VERSION
