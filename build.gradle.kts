@@ -3,14 +3,14 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-  kotlin("jvm") version "2.4.21"
+  kotlin("jvm") version "2.5.0"
   id("com.gradle.plugin-publish") version "2.2.1"
   id("java-gradle-plugin")
   id("maven-publish")
   id("se.patrikerdes.use-latest-versions") version "0.2.19"
-  id("org.owasp.dependencycheck") version "12.2.2"
+  id("org.owasp.dependencycheck") version "13.1.0"
   id("com.adarshr.test-logger") version "4.0.0"
-  id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+  id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
 }
 
 repositories {
@@ -29,7 +29,7 @@ fun isNonStable(version: String): Boolean {
 }
 
 group = "uk.gov.justice.hmpps.gradle"
-version = "11.1.5"
+version = "11.1.6"
 
 gradlePlugin {
   website.set("https://github.com/ministryofjustice/hmpps-gradle-spring-boot")
@@ -48,16 +48,16 @@ gradlePlugin {
 
 dependencies {
   // have to not use implementation(kotlin("reflect")) syntax here otherwise useLatestVersions fails
-  implementation("org.jetbrains.kotlin:kotlin-reflect:2.4.21")
+  implementation("org.jetbrains.kotlin:kotlin-reflect:2.5.0")
   // have to not use implementation(kotlin("gradle-plugin")) syntax here otherwise useLatestVersions fails
-  implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+  implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
 
-  implementation("org.springframework.boot:spring-boot-gradle-plugin:4.2.0")
+  implementation("org.springframework.boot:spring-boot-gradle-plugin:4.2.1")
   implementation("io.spring.dependency-management:io.spring.dependency-management.gradle.plugin:1.1.7")
   implementation("org.owasp:dependency-check-core:12.2.2")
   implementation("org.owasp:dependency-check-gradle:12.2.2")
   implementation("io.github.ben-manes:gradle-versions-plugin:0.67.0")
-  implementation("com.gorylenko.gradle-git-properties:com.gorylenko.gradle-git-properties.gradle.plugin:4.0.1")
+  implementation("com.gorylenko.gradle-git-properties:com.gorylenko.gradle-git-properties.gradle.plugin:4.0.2")
   implementation("com.adarshr.test-logger:com.adarshr.test-logger.gradle.plugin:4.0.0")
   implementation("se.patrikerdes.use-latest-versions:se.patrikerdes.use-latest-versions.gradle.plugin:0.2.19")
   implementation("org.jlleitschuh.gradle.ktlint:org.jlleitschuh.gradle.ktlint.gradle.plugin:14.2.0")
@@ -68,7 +68,7 @@ dependencies {
   testImplementation("net.javacrumbs.json-unit:json-unit-assertj:6.4.1")
   testImplementation("com.google.code.gson:gson:2.15.0")
   testImplementation("org.eclipse.jgit:org.eclipse.jgit:7.8.1.202611041320-r")
-  testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
+  testImplementation("org.awaitility:awaitility-kotlin:4.4.1")
 
   testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
 }
