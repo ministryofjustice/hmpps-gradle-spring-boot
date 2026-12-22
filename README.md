@@ -92,7 +92,7 @@ dependencyCheck {
 
 ## Dependency Update Checks
 
-The plugin `com.github.ben-manes.versions` has task `dependencyUpdates` which checks the main Gradle build file for out of date versions.
+The plugin `io.github.ben-manes.versions` has task `dependencyUpdates` which checks the main Gradle build file for out of date versions.
 
 However, we also need to know if dependencies applied by the HMPPS plugin are up to date.
 
