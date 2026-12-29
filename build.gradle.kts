@@ -8,7 +8,7 @@ plugins {
   id("java-gradle-plugin")
   id("maven-publish")
   id("se.patrikerdes.use-latest-versions") version "0.2.19"
-  id("org.owasp.dependencycheck") version "13.1.0"
+  id("org.owasp.dependencycheck") version "12.2.2"
   id("com.adarshr.test-logger") version "4.0.0"
   id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
 }
@@ -29,7 +29,7 @@ fun isNonStable(version: String): Boolean {
 }
 
 group = "uk.gov.justice.hmpps.gradle"
-version = "11.1.6"
+version = "11.1.7"
 
 gradlePlugin {
   website.set("https://github.com/ministryofjustice/hmpps-gradle-spring-boot")
