@@ -21,6 +21,10 @@ class DependencyManagementPluginManager(override val project: Project) : PluginM
     // TODO temporarily pinning jackson for CVE-2026-142546 - remove once Spring Boot manages 2.21.10 / 3.1.10 or later
     project.extensions.extraProperties["jackson-2-bom.version"] = JACKSON2_VERSION
     project.extensions.extraProperties["jackson-bom.version"] = JACKSON_VERSION
+
+    // TODO temporarily pinning httpclient5 for SNYK-JAVA-ORGAPACHEHTTPCOMPONENTSCLIENT5-24872755 and
+    //  SNYK-JAVA-ORGAPACHEHTTPCOMPONENTSCLIENT5-24872700 - remove once Spring Boot manages 5.6.6 or later
+    project.extensions.extraProperties["httpclient5.version"] = "5.6.6"
   }
 
   private fun applyDependencyManagementBom(project: Project) {
