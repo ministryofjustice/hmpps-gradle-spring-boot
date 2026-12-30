@@ -29,6 +29,8 @@ class DependencyCheckPluginManager(override val project: Project) : PluginManage
     extension.failBuildOnCVSS.set(5f)
     extension.suppressionFiles.set(mutableListOf(DEPENDENCY_SUPPRESSION_FILENAME))
     extension.format.set(ReportGenerator.Format.ALL.name)
+    // dependency-check 13 changed the default to build/reports/dependency-check, but hmpps-github-actions expects build/reports
+    extension.outputDirectory.convention(project.layout.buildDirectory.dir("reports"))
     extension.analyzers.assemblyEnabled.set(false)
     extension.skipConfigurations.set(
       mutableListOf(

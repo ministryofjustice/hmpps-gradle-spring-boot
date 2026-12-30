@@ -10,6 +10,7 @@ import uk.gov.justice.digital.hmpps.gradle.functional.buildProject
 import uk.gov.justice.digital.hmpps.gradle.functional.findFile
 import uk.gov.justice.digital.hmpps.gradle.functional.makeProject
 import uk.gov.justice.digital.hmpps.gradle.pluginmanagers.DEPENDENCY_SUPPRESSION_FILENAME
+import java.io.File
 
 class DependencyCheckPluginManagerTest : GradleBuildTest() {
 
@@ -50,6 +51,70 @@ class DependencyCheckPluginManagerTest : GradleBuildTest() {
     assertThat(result.output).contains(
       "[ktlint, ktlintBaselineReporter, ktlintReporter, ktlintRuleset, kotlinAbiValidationCompatClasspath]",
     )
+  }
+
+  @ParameterizedTest
+  @MethodSource("defaultProjectDetails")
+  fun `Dependency check reports are written to build reports directory`(projectDetails: ProjectDetails) {
+    makeProject(
+      projectDetails.copy(
+        buildScript = projectDetails.buildScript + outputDirectoryTask(projectDetails.buildScriptName),
+      ),
+    )
+
+    val result = buildProject(projectDir, "printDependencyCheckOutputDirectory")
+
+    assertThat(result.output).contains("outputDirectory=${File(projectDir, "build/reports").canonicalPath}\n")
+  }
+
+  @ParameterizedTest
+  @MethodSource("defaultProjectDetails")
+  fun `Dependency check reports directory can be overridden`(projectDetails: ProjectDetails) {
+    val override = if (projectDetails.buildScriptName.endsWith(".kts")) {
+      """
+
+      dependencyCheck {
+        outputDirectory.set(layout.buildDirectory.dir("custom-reports"))
+      }
+      """.trimIndent()
+    } else {
+      """
+
+      dependencyCheck {
+        outputDirectory = layout.buildDirectory.dir("custom-reports").get().asFile
+      }
+      """.trimIndent()
+    }
+    makeProject(
+      projectDetails.copy(
+        buildScript = projectDetails.buildScript + override + outputDirectoryTask(projectDetails.buildScriptName),
+      ),
+    )
+
+    val result = buildProject(projectDir, "printDependencyCheckOutputDirectory")
+
+    assertThat(result.output).contains("outputDirectory=${File(projectDir, "build/custom-reports").canonicalPath}\n")
+  }
+
+  private fun outputDirectoryTask(buildScriptName: String): String = if (buildScriptName.endsWith(".kts")) {
+    """
+
+    tasks.register("printDependencyCheckOutputDirectory") {
+      doLast {
+        val extension = project.extensions.getByName("dependencyCheck") as org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension
+        println("outputDirectory=" + extension.outputDirectory.get().asFile.canonicalPath)
+      }
+    }
+    """.trimIndent()
+  } else {
+    """
+
+    tasks.register("printDependencyCheckOutputDirectory") {
+      doLast {
+        println("outputDirectory=" + project.extensions.getByName("dependencyCheck").outputDirectory.get().asFile.canonicalPath)
+      }
+    }
+    """.trimIndent()
   }
 
   private fun skipConfigurationsTask(buildScriptName: String): String = if (buildScriptName.endsWith(".kts")) {

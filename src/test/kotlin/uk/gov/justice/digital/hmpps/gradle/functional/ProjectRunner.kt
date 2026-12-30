@@ -1,8 +1,6 @@
 package uk.gov.justice.digital.hmpps.gradle.functional
 
 import org.assertj.core.api.Assertions.assertThat
-import org.eclipse.jgit.api.Git
-import org.eclipse.jgit.storage.file.FileRepositoryBuilder
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome
@@ -131,11 +129,19 @@ private fun makeSettingsScript(projectDir: File, settingsFileName: String, proje
 }
 
 private fun makeGitRepo(projectDir: File) {
-  FileRepositoryBuilder.create(File(projectDir, ".git"))
-    .also { repo -> repo.create() }
-    .let { repo -> Git(repo) }
-    .also { git -> git.add().addFilepattern("*").call() }
-    .also { git -> git.commit().setSign(false).setMessage("Commit everything").call() }
+  runGit(projectDir, "init")
+  runGit(projectDir, "add", ".")
+  // CI runners have no git identity configured and may enforce signing, so set both explicitly
+  runGit(projectDir, "-c", "user.name=test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "-m", "Commit everything")
+}
+
+private fun runGit(projectDir: File, vararg arguments: String) {
+  val process = ProcessBuilder("git", *arguments)
+    .directory(projectDir)
+    .redirectErrorStream(true)
+    .start()
+  val output = process.inputStream.bufferedReader().readText()
+  check(process.waitFor() == 0) { "git ${arguments.joinToString(" ")} failed: $output" }
 }
 
 private fun projectBuilder(projectDir: File, vararg arguments: String, debug: Boolean = DEBUG_TESTS): GradleRunner = GradleRunner.create()
