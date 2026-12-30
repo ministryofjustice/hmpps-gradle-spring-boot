@@ -8,7 +8,7 @@ plugins {
   id("java-gradle-plugin")
   id("maven-publish")
   id("se.patrikerdes.use-latest-versions") version "0.2.19"
-  id("org.owasp.dependencycheck") version "12.2.2"
+  id("org.owasp.dependencycheck") version "13.1.0"
   id("com.adarshr.test-logger") version "4.0.0"
   id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
 }
@@ -29,7 +29,7 @@ fun isNonStable(version: String): Boolean {
 }
 
 group = "uk.gov.justice.hmpps.gradle"
-version = "11.1.8"
+version = "11.2.0"
 
 gradlePlugin {
   website.set("https://github.com/ministryofjustice/hmpps-gradle-spring-boot")
@@ -54,20 +54,19 @@ dependencies {
 
   implementation("org.springframework.boot:spring-boot-gradle-plugin:4.2.1")
   implementation("io.spring.dependency-management:io.spring.dependency-management.gradle.plugin:1.1.7")
-  implementation("org.owasp:dependency-check-core:12.2.2")
-  implementation("org.owasp:dependency-check-gradle:12.2.2")
+  implementation("org.owasp:dependency-check-core:13.1.0")
+  implementation("org.owasp:dependency-check-gradle:13.1.0")
   implementation("io.github.ben-manes:gradle-versions-plugin:0.67.0")
   implementation("com.gorylenko.gradle-git-properties:com.gorylenko.gradle-git-properties.gradle.plugin:4.0.2")
   implementation("com.adarshr.test-logger:com.adarshr.test-logger.gradle.plugin:4.0.0")
   implementation("se.patrikerdes.use-latest-versions:se.patrikerdes.use-latest-versions.gradle.plugin:0.2.19")
-  implementation("org.jlleitschuh.gradle.ktlint:org.jlleitschuh.gradle.ktlint.gradle.plugin:14.2.0")
+  implementation("org.jlleitschuh.gradle.ktlint:org.jlleitschuh.gradle.ktlint.gradle.plugin:15.0.1")
 
   testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
   testImplementation("org.mockito:mockito-junit-jupiter:5.25.0")
   testImplementation("org.assertj:assertj-core:3.27.7")
   testImplementation("net.javacrumbs.json-unit:json-unit-assertj:6.4.1")
   testImplementation("com.google.code.gson:gson:2.15.0")
-  testImplementation("org.eclipse.jgit:org.eclipse.jgit:7.8.1.202611041320-r")
   testImplementation("org.awaitility:awaitility-kotlin:4.4.1")
 
   testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
